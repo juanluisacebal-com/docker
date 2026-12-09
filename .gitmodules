@@ -1,3 +1,4 @@
 [submodule "proyectos"]
 	path = proyectos
 	url = https://github.com/juanluisacebal/proyectos.git
+	shallow = true
