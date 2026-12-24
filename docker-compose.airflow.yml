@@ -3,7 +3,7 @@ services:
     image: apache/airflow:2.11.0
     environment:
       - RUTAVOLUMES=${RUTAVOLUMES}
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@airflow_postgres_2_11:5432/airflow2_11
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:?set AIRFLOW_DB_PASSWORD in .env}@airflow_postgres_2_11:5432/airflow2_11
       - AIRFLOW__DATABASE__LOAD_DEFAULT_CONNECTIONS=False
     volumes:
       - ${RUTAVOLUMES}/airflow:/opt/airflow
@@ -19,7 +19,7 @@ services:
     image: apache/airflow:3.0.0
     environment:
       - RUTAVOLUMES=${RUTAVOLUMES}
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@airflow_postgres_3:5433/airflow3
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:?set AIRFLOW_DB_PASSWORD in .env}@airflow_postgres_3:5433/airflow3
       - AIRFLOW__DATABASE__LOAD_DEFAULT_CONNECTIONS=False
     volumes:
       - ${RUTAVOLUMES}/airflow3:/opt/airflow
@@ -35,7 +35,7 @@ services:
     image: postgres:15
     environment:
       - POSTGRES_USER=airflow
-      - POSTGRES_PASSWORD=airflow
+      - POSTGRES_PASSWORD=${AIRFLOW_DB_PASSWORD:?set AIRFLOW_DB_PASSWORD in .env}
       - POSTGRES_DB=airflow2_11
     volumes:
       - ${RUTAVOLUMES}/postgres_data_2_11:/var/lib/postgresql/data
@@ -46,7 +46,7 @@ services:
     image: postgres:latest
     environment:
       - POSTGRES_USER=airflow
-      - POSTGRES_PASSWORD=airflow
+      - POSTGRES_PASSWORD=${AIRFLOW_DB_PASSWORD:?set AIRFLOW_DB_PASSWORD in .env}
       - POSTGRES_DB=airflow3
     volumes:
       - ${RUTAVOLUMES}/postgres_data_3:/var/lib/postgresql/data
